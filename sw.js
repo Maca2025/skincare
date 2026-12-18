@@ -75,7 +75,8 @@
 // comparten la computadora (escribe) y el celular (lee). Sección Notas.
 // v39 — pestaña Notas en el celular (solo lectura): index.html, app.js y
 // styles.css cambian juntos.
-const CACHE = 'skincare-shell-v39';
+// v40 — alta de 5 productos en activos-matriz.js (18-dic-2026).
+const CACHE = 'skincare-shell-v40';
 const SHELL = [
   './',
   './index.html',
