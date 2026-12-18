@@ -153,6 +153,19 @@ const PRODUCT_DOSE = {
   '9acbf2d9-0ce6-47e3-ada4-234a62449c9d': { aclarado: 65, firmeza: 45, textura: 15 },  // Isdinceutics Flavo-C Intense
   '08a6aa3b-46b0-482b-b5a9-d31171a2954c': { textura: 55, firmeza: 50, aclarado: 35, barrera: 25 },  // Isdinceutics Retinal Eyes
   'ce90f3f8-20be-4530-9ea7-acd695ab4501': { aclarado: 50, barrera: 45, textura: 20 },  // JUMISO Niacinamide 20 Serum
+  // Alta del 18-dic-2026 (5 de 7). INCI de SkinSort (tercero). El COSRX Vitamin
+  // C 23 [a2d4b8ee] y el numbuzin No.5 [a5a951dc] están en la base SIN fila aquí,
+  // a propósito: potencia pendiente (recalibración de vitamina C "los tres o
+  // ninguno"; TXA 10% arriba del rango 3-5%). Stock los marca sin calibrar.
+  // haruharu en 45, debajo del JUMISO (50): niacinamida 4% sí tiene datos en
+  // hiperpigmentación facial, pero no hay ensayo de TXA tópico en léntigos (su
+  // evidencia es de melasma). Aclarado/firmeza 15 = niacinamida a % no
+  // declarado y adenosina a nivel funcional: adyuvante marginal.
+  '3984dd36-6809-42fc-aac4-0ef2052337e5': { barrera: 55 },  // COSRX Hyaluronic Acid Hydra Power Essence
+  '724f6af3-88e1-49e6-aeac-69e3115bdc8b': { aclarado: 45, barrera: 30, textura: 15 },  // haruharu wonder Centella 4% TXA Dark Spot Go Away Serum
+  '57775f91-ba6c-444b-9ed5-3638ec754acf': { barrera: 55, firmeza: 15 },  // iUNIK Beta-Glucan Power Moisture Serum
+  'da1d0bcb-c4ae-4201-8a35-43ae1bc2cea1': { barrera: 60, aclarado: 15, firmeza: 15 },  // Isntree Hyaluronic Acid Water Essence
+  '946ee138-95e3-426d-bac0-8ef963c1aca6': { barrera: 60 },  // Isntree Ultra-Low Molecular HA Serum
   'ee1f9f7f-dd3d-4dc0-87f2-a1713e18862a': { aclarado: 85, textura: 35 },  // Kisocare Ácido Azelaico 20%
   '311c4c36-c4cb-4812-9abf-1e2e7851f0c0': { barrera: 35, aclarado: 25, firmeza: 25 },  // Mary&May Tranexamic + Glutathione Eye Cream
   '75c24f04-cd51-40c8-a8c2-26b6aa66da70': { firmeza: 45, barrera: 50, aclarado: 25 },  // Numbuzin Essence No.9 NAD+ Bio Lifting-sil
@@ -290,6 +303,12 @@ const PRODUCT_ZONAS = {
   '9acbf2d9-0ce6-47e3-ada4-234a62449c9d': ['cara', 'cuello'],  // Isdinceutics Flavo-C Intense
   '08a6aa3b-46b0-482b-b5a9-d31171a2954c': ['cara'],  // Isdinceutics Retinal Eyes
   'ce90f3f8-20be-4530-9ea7-acd695ab4501': ['cara', 'cuello'],  // JUMISO Niacinamide 20 Serum
+  // Alta del 18-dic-2026 (5 de 7).
+  '3984dd36-6809-42fc-aac4-0ef2052337e5': ['cara', 'cuello'],  // COSRX Hyaluronic Acid Hydra Power Essence
+  '724f6af3-88e1-49e6-aeac-69e3115bdc8b': ['cara', 'cuello'],  // haruharu wonder Centella 4% TXA Dark Spot Go Away Serum
+  '57775f91-ba6c-444b-9ed5-3638ec754acf': ['cara', 'cuello'],  // iUNIK Beta-Glucan Power Moisture Serum
+  'da1d0bcb-c4ae-4201-8a35-43ae1bc2cea1': ['cara', 'cuello'],  // Isntree Hyaluronic Acid Water Essence
+  '946ee138-95e3-426d-bac0-8ef963c1aca6': ['cara', 'cuello'],  // Isntree Ultra-Low Molecular HA Serum
   'ee1f9f7f-dd3d-4dc0-87f2-a1713e18862a': ['cara', 'cuello'],  // Kisocare Ácido Azelaico 20%
   '311c4c36-c4cb-4812-9abf-1e2e7851f0c0': ['cara'],  // Mary&May Tranexamic + Glutathione Eye Cream
   '75c24f04-cd51-40c8-a8c2-26b6aa66da70': ['cara', 'cuello'],  // Numbuzin Essence No.9 NAD+ Bio Lifting-sil
