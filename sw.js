@@ -76,7 +76,9 @@
 // v39 — pestaña Notas en el celular (solo lectura): index.html, app.js y
 // styles.css cambian juntos.
 // v40 — alta de 5 productos en activos-matriz.js (18-dic-2026).
-const CACHE = 'skincare-shell-v40';
+// v41 — alta de 40 productos y recalibración de vitamina C en
+// activos-matriz.js (28-dic-2026).
+const CACHE = 'skincare-shell-v41';
 const SHELL = [
   './',
   './index.html',
