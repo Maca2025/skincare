@@ -39,6 +39,15 @@ function fmtRich(s) { return esc(s).replace(/\n/g, '<br>'); }
 function textoBusqueda(s) {
   return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
+// Qué rutina de cara TOCA a una hora dada: 'am' o 'pm'. El corte es el mismo
+// que separa mañana de noche en los registros (AM_PM_CUTOFF_HOUR). La madrugada
+// (antes de las 4) cuenta como noche: quien abre la app a la 1 a.m. viene a
+// registrar la rutina de noche, no la de la mañana siguiente.
+function seccionQueToca(hora, cutoffHour) {
+  const h = Number(hora);
+  if (!(h >= 0 && h < 24)) return 'am';
+  return (h < 4 || h >= cutoffHour) ? 'pm' : 'am';
+}
 // ¿El producto coincide con lo escrito? Busca en nombre y marca. Varias
 // palabras deben aparecer TODAS, en cualquier orden ("isdin fusion").
 function productoCoincide(p, q) {

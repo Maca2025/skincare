@@ -2528,6 +2528,7 @@ async function onBackdateChange() {
   const note = document.getElementById('backdate-active-note');
   const iso = getBackdateOverrideISO();
   const card = document.getElementById('backdate-card');
+  syncBackdateVacio();
   if (iso) {
     resetBtn.style.display = 'inline-block';
     note.style.display = 'block';
@@ -2547,6 +2548,7 @@ async function onBackdateChange() {
 async function resetBackdate() {
   const input = document.getElementById('backdate-input');
   input.value = '';
+  syncBackdateVacio();
   document.getElementById('backdate-reset-btn').style.display = 'none';
   document.getElementById('backdate-active-note').style.display = 'none';
   const card = document.getElementById('backdate-card');
@@ -4234,7 +4236,44 @@ function showColInfo(colId) {
 }
 
 // ── UI ───────────────────────────────────────────────────────────────────────
-function toggleSec(id) { document.getElementById(id).classList.toggle('open'); }
+// ── APERTURA AUTOMÁTICA DE LA RUTINA QUE TOCA ───────────────────────────────
+// Las cuatro secciones de Today nacen cerradas. Al cargar se abre sola la de
+// cara que corresponde a la hora (mañana o noche), y SOLO si le faltan pasos:
+// una rutina ya completa abierta solo alarga la pantalla.
+//
+// `secTocadas` guarda las secciones que la usuaria abrió o cerró a mano. Esas
+// ya no se tocan: Today se recarga al cambiar de rutina o de fecha, y volver a
+// abrir algo que ella acaba de cerrar sería pelearse con su dedo. Vive en
+// memoria a propósito — al volver a abrir la app se decide de nuevo.
+const secTocadas = new Set();
+function toggleSec(id) {
+  secTocadas.add(id);
+  document.getElementById(id).classList.toggle('open');
+}
+function autoAbrirRutina() {
+  // Con "Registrar para" puesto manda ESA hora: si estás anotando la noche de
+  // ayer, la que te sirve abierta es la de noche.
+  const bd = document.getElementById('backdate-input');
+  const cuando = (bd && bd.value) ? new Date(bd.value) : new Date();
+  const hora = isNaN(cuando.getTime()) ? new Date().getHours() : cuando.getHours();
+  const key = seccionQueToca(hora, AM_PM_CUTOFF_HOUR);
+  const secId = 'sec-' + key;
+  if (secTocadas.has(secId)) return;
+  const sec = document.getElementById(secId);
+  const body = document.getElementById(key + '-body');
+  if (!sec || !body) return;
+  const total = body.querySelectorAll('.step').length;
+  const hechos = body.querySelectorAll('.step.done').length;
+  // Solo abre, nunca cierra: cerrar es decisión de ella.
+  if (total > hechos) sec.classList.add('open');
+}
+// El cuadro de "Registrar para" vacío significa AHORA, pero en iPhone un
+// datetime-local vacío se pinta en blanco y parece roto. Se le pone encima la
+// palabra "Ahora" mientras no tenga valor.
+function syncBackdateVacio() {
+  const bd = document.getElementById('backdate-input');
+  if (bd) bd.parentElement.classList.toggle('vacio', !bd.value);
+}
 function toggleStep(stepId, detId) {
   document.getElementById(stepId).classList.toggle('open');
   document.getElementById(detId).classList.toggle('open');
@@ -5768,6 +5807,7 @@ async function loadTodayRoutines(dateStr) {
     if (c) c.innerHTML = '<div class="tap-hint">Sin rutina de pies programada ese día.</div>';
   }
   updateSwitchBtnVisibility('feet');
+  autoAbrirRutina();
 }
 async function init() {
   await loadProducts();

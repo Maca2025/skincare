@@ -568,6 +568,18 @@ t('productoCoincide: dos palabras en cualquier orden', productoCoincide(_BP, 'ma
 t('productoCoincide: una palabra que no está lo descarta', productoCoincide(_BP, 'isdin avene'), false);
 t('productoCoincide: sin acento encuentra con acento', productoCoincide({ name: 'Loción Avène' }, 'locion avene'), true);
 
+// ============================================================================
+// QUÉ RUTINA SE ABRE SOLA EN TODAY
+// ============================================================================
+group('🕐 Rutina que toca');
+t('seccionQueToca: 8 a.m. es mañana', seccionQueToca(8, 15), 'am');
+t('seccionQueToca: 2 p.m. sigue siendo mañana', seccionQueToca(14, 15), 'am');
+t('seccionQueToca: 3 p.m. ya es noche', seccionQueToca(15, 15), 'pm');
+t('seccionQueToca: 10 p.m. es noche', seccionQueToca(22, 15), 'pm');
+t('seccionQueToca: 1 a.m. es la noche que no ha terminado', seccionQueToca(1, 15), 'pm');
+t('seccionQueToca: 4 a.m. ya es mañana', seccionQueToca(4, 15), 'am');
+t('seccionQueToca: una hora inválida no truena', seccionQueToca(NaN, 15), 'am');
+
 // ── fin ──
 finish();
 </script>
