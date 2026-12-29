@@ -554,6 +554,20 @@ t('renderNota: escapa HTML escrito', renderNota('<b>x</b>', _Npor), '<p>&lt;b&gt
 t('notaDeEdicion: nombre → id', notaDeEdicion('@[Finacea 15%]', _NP).cuerpo, `@[${_NID}]`);
 t('notaAEdicion: id → nombre', notaAEdicion(`@[${_NID}]`, _Npor), '@[Finacea 15%]');
 
+// ============================================================================
+// BUSCADOR DE STOCK
+// ============================================================================
+group('🔍 Buscador de Stock');
+t('textoBusqueda: quita acentos y mayúsculas', textoBusqueda('  Avène LOCIÓN '), 'avene locion');
+t('textoBusqueda: null no truena', textoBusqueda(null), '');
+const _BP = { name: 'Fusion Water Magic SPF50', brand: 'Isdin · fotoprotector' };
+t('productoCoincide: vacío deja pasar todo', productoCoincide(_BP, '   '), true);
+t('productoCoincide: por nombre', productoCoincide(_BP, 'water'), true);
+t('productoCoincide: por marca', productoCoincide(_BP, 'ISDIN'), true);
+t('productoCoincide: dos palabras en cualquier orden', productoCoincide(_BP, 'magic isdin'), true);
+t('productoCoincide: una palabra que no está lo descarta', productoCoincide(_BP, 'isdin avene'), false);
+t('productoCoincide: sin acento encuentra con acento', productoCoincide({ name: 'Loción Avène' }, 'locion avene'), true);
+
 // ── fin ──
 finish();
 </script>

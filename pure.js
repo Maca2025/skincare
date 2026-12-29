@@ -33,6 +33,20 @@ function esc(s) {
 }
 // Texto multilínea escrito en un textarea → HTML seguro con saltos de línea.
 function fmtRich(s) { return esc(s).replace(/\n/g, '<br>'); }
+// Texto para COMPARAR en un buscador: minúsculas y sin acentos, para que
+// "avene" encuentre "Avène" y "locion" encuentre "Loción". Solo se usa para
+// comparar, nunca para pintar.
+function textoBusqueda(s) {
+  return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+// ¿El producto coincide con lo escrito? Busca en nombre y marca. Varias
+// palabras deben aparecer TODAS, en cualquier orden ("isdin fusion").
+function productoCoincide(p, q) {
+  const palabras = textoBusqueda(q).split(/\s+/).filter(Boolean);
+  if (!palabras.length) return true;
+  const donde = textoBusqueda((p && p.name || '') + ' ' + (p && p.brand || ''));
+  return palabras.every(w => donde.includes(w));
+}
 // Para clases CSS derivadas de datos (ej. tag.cls) — solo caracteres seguros.
 function cssSafe(s) { return String(s == null ? '' : s).replace(/[^a-zA-Z0-9_-]/g, ''); }
 // Para pasar un string de datos como argumento JS dentro de un atributo onclick:
