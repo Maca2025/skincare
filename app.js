@@ -4111,7 +4111,7 @@ const COMPARE_COLS = [
     label:'UVA Largos',
     title:'UVA de Onda Larga (370–400 nm)',
     desc:'La fracción más profunda del espectro UVA. Casi ningún filtro llega de verdad: la avobenzona tiene su pico en 357 nm y el Tinosorb S se apaga alrededor de 370. Solo dos lo cubren — el Mexoryl 400 (λmax 385, exclusivo de LRP UVMune 400) y el Tinosorb M, que además de absorber dispersa. El Mexoryl XL NO llega: su λmax es 341 y se confunde con el 400 por el nombre.',
-    melasma:'Suma cobertura contra el daño acumulativo que forma los léntigos, pero es un diferenciador de segunda línea: toda la evidencia clínica del tramo sale de L\'Oréal, dueña del único filtro que llega. De tu arsenal solo lo cubren el Anthelios UVMune 400 y el SKIN1004 Hyalu-Cica Water-Fit Sun Serum.' },
+    melasma:'Suma cobertura contra el daño acumulativo que forma los léntigos, pero es un diferenciador de segunda línea: toda la evidencia clínica del tramo sale de L\'Oréal, dueña del único filtro que llega. De tu arsenal lo cubren siete: el Anthelios UVMune 400 y, con Tinosorb M, el SKIN1004 Hyalu-Cica Water-Fit, Torriden Watery Moisture, SCINIC Super Mild, Benton Cica Gel, Celimax Pore+Dark Spot y Dr. Althea Aqua Glowing. Ninguno de esos seis declara cuánto Tinosorb M lleva.' },
   { id:'uva400',
     label:'UVA 400nm',
     title:'UVA 400nm — Cobertura UV completa hasta el límite con la luz visible',

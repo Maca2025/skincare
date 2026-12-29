@@ -180,7 +180,7 @@ const PRODUCT_DOSE = {
   '2b41c15a-bbab-4a44-b583-476d0f11f3f9': { barrera: 75 },  // Dove Ceramidas Body Lotion
   'c495313f-4f9c-49a6-a672-13483a04f0f2': { proteccion: null, aclarado: 75 },  // Eucerin Pigment Control Tintado SPF50
   'ecef5283-7bdd-460b-a9a8-ccb917942c4c': { aclarado: 90, textura: 55, barrera: 10 },  // Finacea Ácido Azelaico 15%
-  '999186d7-a30e-42c4-914f-b0b76f619b58': { aclarado: 65, textura: 55, firmeza: 35 },  // GlycoIsdin Serum
+  '999186d7-a30e-42c4-914f-b0b76f619b58': { textura: 50, aclarado: 20 },  // Glicoisdin 10 (antes "GlycoIsdin Serum"; no lleva vitamina C)
   '86cd48aa-fab8-43bf-8275-534d625268e8': { textura: 65 },  // Glycolic Acid 7%
   '3ba97655-b68a-4084-8bec-fd0c4aac09de': { textura: 25, aclarado: 15 },  // Glycolic Bright Gel Cleanser
   '6cfe7393-865c-4af0-b1bf-5d90e7cd52de': { aclarado: 15 },  // Hasselan Turmeric Lemon Kojic Acid Soap
@@ -306,6 +306,33 @@ const PRODUCT_DOSE = {
   // que haruharu: no hay ensayo de TXA tópico en léntigos.
   'a2d4b8ee-c39a-42a8-ba5f-6f6187e1361e': { aclarado: 50, firmeza: 60, textura: 20 },  // COSRX Advanced The Vitamin C 23 Serum
   'a5a951dc-eb12-4df7-89bf-f87807aeba1d': { aclarado: 45, barrera: 20 },  // numbuzin No.5 Glutathione TXA Ampoule
+  // Alta del 28-dic-2026 (24): 19 protectores y 5 más. Los SPF van en null (los
+  // puntúa spfScoreOf con sus tags). Celimax suma aclarado porque declara
+  // niacinamida 5% y tranexámico 1%.
+  'd359ef7a-69fb-473b-bbc0-5e90c772ed5f': { proteccion: null },  // Torriden Dive In Watery Moisture Sun Cream SPF50+
+  'f44bd71b-170e-4fb1-99b2-d52ed7d9d9fc': { proteccion: null },  // SCINIC Enjoy Super Mild Sun Essence SPF50+
+  '633386a7-867b-43b8-b15c-e98c7726a62c': { proteccion: null },  // Benton Cica Gel Sunscreen Serum SPF50+
+  '22613794-1e28-4f22-9432-f9af70eece85': { proteccion: null, aclarado: 35 },  // Celimax Pore+Dark Spot Brightening Care Sunscreen SPF50+
+  'abe6b404-b33f-4ae5-86df-ea996d4d9c29': { proteccion: null },  // Dr. Althea Aqua Glowing Sunscreen SPF50+
+  '293a14ef-4719-489c-a91b-fe94acab99be': { proteccion: null },  // numbuzin No.9 NAD+ Peptides Dewy Sun Essence SPF50+
+  'a70d08f8-6634-4d43-a5ee-51c0c3614383': { proteccion: null },  // numbuzin No.1 Clear Filter Sun Essence SPF50+
+  '124ee911-b43e-4e65-aa8f-bae82ee4c925': { proteccion: null },  // Round Lab Birch Juice Moisturizing Tone-Up Sunscreen SPF50+
+  '04b0d058-9011-4ee2-9356-53d2cb451d4e': { proteccion: null },  // VT PDRN Air Cloud Sunscreen SPF50+
+  '7c88a698-9286-4936-8508-aabe13abbfa2': { proteccion: null },  // Tage Cica-Tree Water Jelly Sun Serum SPF50+
+  '4c2dc2ad-5247-472f-aef8-118acfb19eb0': { proteccion: null },  // iUNIK Centella Calming Daily Sun Water SPF50+
+  'b465f9ff-9180-4684-8321-c670eb88b167': { proteccion: null },  // haruharu wonder Black Rice Pure Mineral Relief Daily Sunscreen SPF50+
+  '9451b08e-5f2d-4fa1-ae6e-16847501674e': { proteccion: null },  // SKIN1004 Centella Air-Fit Suncream Light SPF30
+  'c8c27cf6-2134-4965-93d2-6ebdbd1cd012': { proteccion: null },  // Isdin Invisible Stick SPF50
+  '60aecadd-4c44-4fe1-af77-f329a0dd294a': { proteccion: null },  // SKIN1004 Hyalu-Cica Silky-Fit Sun Stick SPF50+
+  '497ba792-ce77-43ba-a935-1f6ec848bc88': { proteccion: null },  // SKIN1004 Poremizing Velvet Finish Sunscreen SPF50+
+  '94602fcc-cd22-400a-be68-d1a206a97cb2': { proteccion: null },  // numbuzin No.3 Porcelain Base-Skip Tone Up Beige SPF50+
+  '47af3d54-427b-42ec-842f-30f1c183fae7': { proteccion: null },  // Beauty of Joseon Tinted Mineral Dayscreen SPF30 (33N)
+  'eb1b7869-6ac1-41da-9154-03465d7108d3': { textura: 10 },  // CeraVe Gel Limpiador Espumoso
+  '3fb9db78-28a6-4963-b75c-26168c0b724d': { barrera: 55, firmeza: 15 },  // Isdinceutics Hyaluronic Concentrate
+  '6f3dee5b-e2bb-4194-8c00-a9c34b9cf27b': { barrera: 45 },  // Isdinceutics Vital Eyes
+  '417f2e58-5d4b-4d5e-9ffc-c0299a1e87f2': { capilar: 55 },  // Vichy Dercos Energizante Champú
+  '25d81b90-3951-4bc6-a97e-1d18aa3be429': { textura: 60, aclarado: 25 },  // ISDIN Glicoisdin 15
+  '73a850dd-2cf6-4bb9-b8ac-d2dce630c2bf': { proteccion: null },  // Isdin Fusion Water Magic SPF50
 };
 
 // ── ZONAS POR DEFECTO ───────────────────────────────────────────────────────
@@ -373,7 +400,7 @@ const PRODUCT_ZONAS = {
   '2b41c15a-bbab-4a44-b583-476d0f11f3f9': ['cuerpo'],  // Dove Ceramidas Body Lotion
   'c495313f-4f9c-49a6-a672-13483a04f0f2': ['cara', 'cuello', 'manos'],  // Eucerin Pigment Control Tintado SPF50
   'ecef5283-7bdd-460b-a9a8-ccb917942c4c': ['cara', 'cuello'],  // Finacea Ácido Azelaico 15%
-  '999186d7-a30e-42c4-914f-b0b76f619b58': ['cara'],  // GlycoIsdin Serum
+  '999186d7-a30e-42c4-914f-b0b76f619b58': ['cara'],  // Glicoisdin 10
   '86cd48aa-fab8-43bf-8275-534d625268e8': ['cara', 'cuerpo'],  // Glycolic Acid 7%
   '3ba97655-b68a-4084-8bec-fd0c4aac09de': ['cara', 'cuello'],  // Glycolic Bright Gel Cleanser
   '6cfe7393-865c-4af0-b1bf-5d90e7cd52de': ['manos'],  // Hasselan Turmeric Lemon Kojic Acid Soap
@@ -486,6 +513,31 @@ const PRODUCT_ZONAS = {
   '954bfc14-cef6-42cd-96dc-24e542857a93': ['cabello'],  // Clobexpro Clobetasol 0.05%
   'a2d4b8ee-c39a-42a8-ba5f-6f6187e1361e': ['cara', 'cuello'],  // COSRX Advanced The Vitamin C 23 Serum
   'a5a951dc-eb12-4df7-89bf-f87807aeba1d': ['cara', 'cuello'],  // numbuzin No.5 Glutathione TXA Ampoule
+  // Alta del 28-dic-2026 (24).
+  'd359ef7a-69fb-473b-bbc0-5e90c772ed5f': ['cara', 'cuello', 'manos'],  // Torriden Dive In Watery Moisture Sun Cream SPF50+
+  'f44bd71b-170e-4fb1-99b2-d52ed7d9d9fc': ['cara', 'cuello', 'manos'],  // SCINIC Enjoy Super Mild Sun Essence SPF50+
+  '633386a7-867b-43b8-b15c-e98c7726a62c': ['cara', 'cuello', 'manos'],  // Benton Cica Gel Sunscreen Serum SPF50+
+  '22613794-1e28-4f22-9432-f9af70eece85': ['cara', 'cuello', 'manos'],  // Celimax Pore+Dark Spot Brightening Care Sunscreen SPF50+
+  'abe6b404-b33f-4ae5-86df-ea996d4d9c29': ['cara', 'cuello', 'manos'],  // Dr. Althea Aqua Glowing Sunscreen SPF50+
+  '293a14ef-4719-489c-a91b-fe94acab99be': ['cara', 'cuello', 'manos'],  // numbuzin No.9 NAD+ Peptides Dewy Sun Essence SPF50+
+  'a70d08f8-6634-4d43-a5ee-51c0c3614383': ['cara', 'cuello', 'manos'],  // numbuzin No.1 Clear Filter Sun Essence SPF50+
+  '124ee911-b43e-4e65-aa8f-bae82ee4c925': ['cara', 'cuello', 'manos'],  // Round Lab Birch Juice Moisturizing Tone-Up Sunscreen SPF50+
+  '04b0d058-9011-4ee2-9356-53d2cb451d4e': ['cara', 'cuello', 'manos'],  // VT PDRN Air Cloud Sunscreen SPF50+
+  '7c88a698-9286-4936-8508-aabe13abbfa2': ['cara', 'cuello', 'manos'],  // Tage Cica-Tree Water Jelly Sun Serum SPF50+
+  '4c2dc2ad-5247-472f-aef8-118acfb19eb0': ['cara', 'cuello', 'manos'],  // iUNIK Centella Calming Daily Sun Water SPF50+
+  'b465f9ff-9180-4684-8321-c670eb88b167': ['cara', 'cuello', 'manos'],  // haruharu wonder Black Rice Pure Mineral Relief Daily Sunscreen SPF50+
+  '9451b08e-5f2d-4fa1-ae6e-16847501674e': ['cara', 'cuello', 'manos'],  // SKIN1004 Centella Air-Fit Suncream Light SPF30
+  'c8c27cf6-2134-4965-93d2-6ebdbd1cd012': ['cara', 'cuello', 'manos'],  // Isdin Invisible Stick SPF50
+  '60aecadd-4c44-4fe1-af77-f329a0dd294a': ['cara', 'cuello', 'manos'],  // SKIN1004 Hyalu-Cica Silky-Fit Sun Stick SPF50+
+  '497ba792-ce77-43ba-a935-1f6ec848bc88': ['cara', 'cuello', 'manos'],  // SKIN1004 Poremizing Velvet Finish Sunscreen SPF50+
+  '94602fcc-cd22-400a-be68-d1a206a97cb2': ['cara', 'cuello', 'manos'],  // numbuzin No.3 Porcelain Base-Skip Tone Up Beige SPF50+
+  '47af3d54-427b-42ec-842f-30f1c183fae7': ['cara', 'cuello', 'manos'],  // Beauty of Joseon Tinted Mineral Dayscreen SPF30 (33N)
+  'eb1b7869-6ac1-41da-9154-03465d7108d3': ['cara', 'cuello'],  // CeraVe Gel Limpiador Espumoso
+  '3fb9db78-28a6-4963-b75c-26168c0b724d': ['cara', 'cuello'],  // Isdinceutics Hyaluronic Concentrate
+  '6f3dee5b-e2bb-4194-8c00-a9c34b9cf27b': ['cara'],  // Isdinceutics Vital Eyes
+  '417f2e58-5d4b-4d5e-9ffc-c0299a1e87f2': ['cabello'],  // Vichy Dercos Energizante Champú
+  '25d81b90-3951-4bc6-a97e-1d18aa3be429': ['cara', 'cuello'],  // ISDIN Glicoisdin 15
+  '73a850dd-2cf6-4bb9-b8ac-d2dce630c2bf': ['cara', 'cuello', 'manos'],  // Isdin Fusion Water Magic SPF50
 };
 
 const IRRITANTES = new Set([
@@ -504,7 +556,7 @@ const IRRITANTES = new Set([
   'a6422a1a-1588-4490-bc03-d2b80ade8ff5',  // Zero Pore Pad 2.0
   'd8085cbe-cae2-4f49-92b5-9f118c9fbdfb',  // Salicylic Acid 2% Gel
   '50e32222-59b0-4b20-ad26-23b552f91239',  // Salicylic Acid 2% Spray
-  '999186d7-a30e-42c4-914f-b0b76f619b58',  // GlycoIsdin Serum
+  '999186d7-a30e-42c4-914f-b0b76f619b58',  // Glicoisdin 10
   '3ba97655-b68a-4084-8bec-fd0c4aac09de',  // Glycolic Bright Gel Cleanser
   // Alta del 28-dic-2026. Fuera a propósito: 1025 Dokdo Toner (proteasa en
   // baja cantidad) y Black Rice Gentle Cleansing Gel (ácidos bajos, se enjuaga).
@@ -512,6 +564,7 @@ const IRRITANTES = new Set([
   'fdedffba-811a-47ed-90c5-c80b7849f4e8',  // Laneige Water Bank Aqua Facial — AHA + BHA + PHA sin enjuague
   '33423b0b-63e7-411d-998c-b4d28b0359bf',  // Dr. Althea Retinol Flat Iron Eye Roller — retinol 0.1%, contorno de ojos
   '1c50d975-6d95-4c99-94b2-db9b84317a3b',  // Unleashia Two Step Zero Pore Overnight Bubble Mask — cuatro ácidos, toda la noche
+  '25d81b90-3951-4bc6-a97e-1d18aa3be429',  // ISDIN Glicoisdin 15 — glicólico sin enjuague
   // Las tres filas de retinol corporal de Advanced Clinicals se fusionaron en
   // bc090811 el 2026-07-25: eran el mismo bote dado de alta tres veces.
   'bc090811-c158-4bd2-b97a-6f83f0de7a24',  // Retinol Body Cream (Vit E, Té Verde, Aloe)
@@ -588,6 +641,7 @@ const ZONAS_APTAS_OVERRIDE = {
   '61a192cf-f451-49cc-853d-c75300d9dda1': ['cabello'],  // Ducray Kelual DS Intensive Spray Calmante
   '41be38db-a822-4603-ad61-7be36603c011': ['cabello'],  // ISDIN Lambdapil Melatonin Concentrate Spray
   '954bfc14-cef6-42cd-96dc-24e542857a93': ['cabello'],  // Clobexpro Clobetasol 0.05%
+  '417f2e58-5d4b-4d5e-9ffc-c0299a1e87f2': ['cabello'],  // Vichy Dercos Energizante Champú
   // Jabón de manos catalogado como Limpieza facial — el caso que originó todo
   // esto. Es un limpiador (tipo) DE MANOS (zona): con el modelo nuevo ya no hay
   // que elegir entre las dos cosas.
