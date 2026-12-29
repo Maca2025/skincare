@@ -64,7 +64,10 @@
     <div class="backdate-card" id="backdate-card">
       <div class="backdate-row">
         <span class="backdate-lbl">🕐 Registrar para:</span>
-        <input type="datetime-local" id="backdate-input" onchange="onBackdateChange()">
+        <span class="backdate-wrap vacio">
+          <input type="datetime-local" id="backdate-input" onchange="onBackdateChange()" aria-label="Registrar para otra fecha y hora; vacío es ahora">
+          <span class="backdate-ahora" aria-hidden="true">Ahora</span>
+        </span>
         <button class="backdate-reset" id="backdate-reset-btn" onclick="resetBackdate()" style="display:none">Ahora</button>
       </div>
       <div class="backdate-active-note" id="backdate-active-note" style="display:none"></div>
