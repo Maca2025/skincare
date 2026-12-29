@@ -4295,6 +4295,41 @@ let invFilterCat = '';
 let invFilterBrand = '';
 let invFilterZona = '';
 let invFilterFuncion = '';
+// Lo escrito en el buscador. En memoria, igual que los filtros.
+let invSearch = '';
+// Categorías ABIERTAS. Al entrar a Stock todas llegan cerradas: con 174
+// productos la lista abierta mide ~19 pantallas, y cerrada cabe en una. Esto sí
+// es una preferencia duradera (cuáles te gusta tener a la vista), así que va a
+// localStorage. Se guardan las abiertas y no las cerradas para que una
+// categoría nueva nazca cerrada, como las demás.
+const INV_ABIERTAS_KEY = 'skincare-stock-abiertas';
+let invAbiertas = new Set();
+try { invAbiertas = new Set(JSON.parse(localStorage.getItem(INV_ABIERTAS_KEY) || '[]')); } catch (e) {}
+function toggleInvGroup(btn) {
+  const cat = btn.dataset.cat;
+  const grp = btn.closest('.inv-group');
+  if (invAbiertas.has(cat)) invAbiertas.delete(cat); else invAbiertas.add(cat);
+  try { localStorage.setItem(INV_ABIERTAS_KEY, JSON.stringify([...invAbiertas])); } catch (e) {}
+  const abierta = invAbiertas.has(cat);
+  grp.classList.toggle('open', abierta);
+  btn.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+}
+// Escribir NO repinta la pestaña entera: solo los contadores y la lista. Si se
+// repintara el cuadro de texto, el teclado del celular se cerraría a cada letra.
+function onInvSearch(input) {
+  invSearch = input.value;
+  const x = document.getElementById('inv-search-clear');
+  if (x) x.style.display = invSearch ? '' : 'none';
+  renderInvResultados();
+}
+function clearInvSearch() {
+  invSearch = '';
+  const i = document.getElementById('inv-search');
+  if (i) { i.value = ''; i.focus(); }
+  const x = document.getElementById('inv-search-clear');
+  if (x) x.style.display = 'none';
+  renderInvResultados();
+}
 // La marca viene con descriptores pegados ('SKIN1004 · centella 50%+HA',
 // 'PURITO Seoul · barrera piel sensible'). Se corta en el '·' para que las
 // variantes del mismo fabricante agrupen en una sola entrada del filtro.
@@ -4320,6 +4355,7 @@ function invMatches(p) {
   if (invFilterBrand && invBrandOf(p) !== invFilterBrand) return false;
   if (invFilterZona && !invZonasOf(p).includes(invFilterZona)) return false;
   if (invFilterFuncion && !invFuncionesOf(p).includes(invFilterFuncion)) return false;
+  if (invSearch && !productoCoincide(p, invSearch)) return false;
   return true;
 }
 function setInvFilter(which, value) {
@@ -4330,7 +4366,7 @@ function setInvFilter(which, value) {
   renderInventory();
 }
 function clearInvFilters() {
-  invFilterCat = ''; invFilterBrand = ''; invFilterZona = ''; invFilterFuncion = '';
+  invFilterCat = ''; invFilterBrand = ''; invFilterZona = ''; invFilterFuncion = ''; invSearch = '';
   renderInventory();
 }
 // Las opciones se GENERAN del catálogo real, nunca se hardcodean (regla 5):
@@ -4373,23 +4409,11 @@ function invFilterBarHTML() {
 function renderInventory() {
   const el = document.getElementById('inventory-content');
   if (!el) return;
-  const visibles = allProducts.filter(invMatches);
-  const filtrando = !!(invFilterCat || invFilterBrand || invFilterZona || invFilterFuncion);
-  // El resumen cuenta lo FILTRADO, no el catálogo entero: con un filtro puesto,
-  // "3 sin stock" tiene que referirse a lo que estás mirando. Se rotula abajo
-  // para que no se confunda con el total.
-  const lowCount = visibles.filter(p => p.status === 'low').length;
-  const outCount = visibles.filter(p => p.status === 'out').length;
-  const okCount  = visibles.length - lowCount - outCount;
-  const summaryHTML = `<div class="inv-summary">
-  <div class="inv-sum-card"><div class="inv-sum-val">${okCount}</div><div class="inv-sum-lbl">✅ Tengo</div></div>
-  <div class="inv-sum-card"><div class="inv-sum-val amber">${lowCount}</div><div class="inv-sum-lbl">⚠️ Reponer</div></div>
-  <div class="inv-sum-card"><div class="inv-sum-val red">${outCount}</div><div class="inv-sum-lbl">❌ Sin stock</div></div>
-</div>`;
   const filterBar = invFilterBarHTML();
-  const metaHTML = filtrando
-    ? `<div class="inv-filter-meta">Mostrando <strong>${visibles.length}</strong> de ${allProducts.length} productos</div>`
-    : '';
+  const searchHTML = `<div class="inv-search-wrap">
+  <input class="inv-search" id="inv-search" type="search" value="${esc(invSearch)}" placeholder="🔍 Buscar producto o marca..." oninput="onInvSearch(this)" autocomplete="off" autocapitalize="off" aria-label="Buscar producto por nombre o marca">
+  <button class="inv-search-clear" id="inv-search-clear" onclick="clearInvSearch()" aria-label="Borrar búsqueda"${invSearch ? '' : ' style="display:none"'}>✕</button>
+</div>`;
   const addBtn = `<button class="add-prod-btn" onclick="openAddProductModal()">＋ Agregar producto</button>`;
   // El PDF sale del catálogo COMPLETO, no de lo filtrado (ver openStockReport).
   const pdfBtn = `<button class="report-btn" onclick="openStockReport()">📄 Generar PDF del stock</button>`;
@@ -4413,19 +4437,61 @@ function renderInventory() {
   // El aviso de deriva se pinta SIEMPRE contra el catálogo completo, no contra
   // lo filtrado: es una alerta de mantenimiento global y ocultarla porque hay
   // un filtro puesto sería justo la forma de volver a olvidarla.
+  //
+  // Los contadores, el "Mostrando N de M" y la lista viven en tres cajas
+  // propias para que el buscador pueda repintarlas sin tocar el cuadro de texto
+  // (ver onInvSearch).
+  el.innerHTML = `<div id="inv-summary-box"></div>` + driftHTML + searchHTML + filterBar
+    + `<div id="inv-meta-box"></div>` + addBtn + pdfBtn + `<div id="inv-groups-box"></div>`;
+  renderInvResultados();
+}
+// Lo que cambia con cada letra del buscador: contadores, meta y lista.
+function renderInvResultados() {
+  const sumBox = document.getElementById('inv-summary-box');
+  const metaBox = document.getElementById('inv-meta-box');
+  const grpBox = document.getElementById('inv-groups-box');
+  if (!sumBox || !metaBox || !grpBox) return;
+  const visibles = allProducts.filter(invMatches);
+  const buscando = !!textoBusqueda(invSearch);
+  const filtrando = buscando || !!(invFilterCat || invFilterBrand || invFilterZona || invFilterFuncion);
+  // El resumen cuenta lo FILTRADO, no el catálogo entero: con un filtro puesto,
+  // "3 sin stock" tiene que referirse a lo que estás mirando. Se rotula abajo
+  // para que no se confunda con el total.
+  const lowCount = visibles.filter(p => p.status === 'low').length;
+  const outCount = visibles.filter(p => p.status === 'out').length;
+  const okCount  = visibles.length - lowCount - outCount;
+  sumBox.innerHTML = `<div class="inv-summary">
+  <div class="inv-sum-card"><div class="inv-sum-val">${okCount}</div><div class="inv-sum-lbl">✅ Tengo</div></div>
+  <div class="inv-sum-card"><div class="inv-sum-val amber">${lowCount}</div><div class="inv-sum-lbl">⚠️ Reponer</div></div>
+  <div class="inv-sum-card"><div class="inv-sum-val red">${outCount}</div><div class="inv-sum-lbl">❌ Sin stock</div></div>
+</div>`;
+  metaBox.innerHTML = filtrando
+    ? `<div class="inv-filter-meta">Mostrando <strong>${visibles.length}</strong> de ${allProducts.length} productos</div>`
+    : '';
   const groups = {};
   for (const item of visibles) {
     if (!groups[item.category]) groups[item.category] = [];
     groups[item.category].push(item);
   }
-  const groupsHTML = visibles.length
-    ? Object.entries(groups).map(([cat, items]) =>
-      `<div class="inv-group">
-  <div class="inv-group-hdr">${esc(cat)}</div>
-  ${items.map(invItemHTML).join('')}
-</div>`).join('')
-    : `<div class="inv-empty">Ningún producto coincide con estos filtros.<br><button class="inv-filter-clear" onclick="clearInvFilters()">✕ Limpiar filtros</button></div>`;
-  el.innerHTML = summaryHTML + driftHTML + filterBar + metaHTML + addBtn + pdfBtn + groupsHTML;
+  // Buscando o filtrando, todas las categorías con resultados se abren solas:
+  // quien busca "isdin" quiere ver los productos, no una lista de títulos por
+  // abrir. Sin búsqueda ni filtro manda lo que la usuaria dejó abierto.
+  grpBox.innerHTML = visibles.length
+    ? Object.entries(groups).map(([cat, items]) => {
+      const abierta = filtrando || invAbiertas.has(cat);
+      // Filtrando, el título no se pliega: cerrar un resultado solo estorba, y
+      // así una búsqueda no reescribe la preferencia guardada.
+      const hdr = filtrando
+        ? `<div class="inv-group-hdr">${esc(cat)} <span class="inv-group-n">${items.length}</span></div>`
+        : `<button class="inv-group-hdr inv-group-toggle" data-cat="${esc(cat)}" onclick="toggleInvGroup(this)" aria-expanded="${abierta ? 'true' : 'false'}">
+    <span>${esc(cat)} <span class="inv-group-n">${items.length}</span></span><span class="inv-group-arrow">⌄</span>
+  </button>`;
+      return `<div class="inv-group${abierta ? ' open' : ''}">
+  ${hdr}
+  <div class="inv-group-body">${items.map(invItemHTML).join('')}</div>
+</div>`;
+    }).join('')
+    : `<div class="inv-empty">Ningún producto coincide con ${buscando ? 'tu búsqueda' : 'estos filtros'}.<br><button class="inv-filter-clear" onclick="clearInvFilters()">✕ Limpiar ${buscando ? 'búsqueda y filtros' : 'filtros'}</button></div>`;
 }
 // ── PDF DEL STOCK ───────────────────────────────────────────────────────────
 // Mismo patrón que openDermReport(): ventana nueva con el documento y un botón

@@ -80,7 +80,8 @@
 // activos-matriz.js (28-dic-2026).
 // v42 — alta de 24 productos (19 protectores), Glicoisdin 10 recalibrado y
 // textos de Capas y de la tabla comparativa al día (28-dic-2026).
-const CACHE = 'skincare-shell-v42';
+// v43 — buscador y categorías plegables en Stock (28-dic-2026).
+const CACHE = 'skincare-shell-v43';
 const SHELL = [
   './',
   './index.html',

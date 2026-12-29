@@ -383,7 +383,8 @@ body {
 .inv-sum-val.amber { color: var(--warn); }
 .inv-sum-val.red { color: var(--err); }
 .inv-sum-lbl { font-size: 10px; color: var(--ink-3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
-.inv-group { margin-bottom: 14px; }
+.inv-group { margin-bottom: 8px; }
+.inv-group.open { margin-bottom: 14px; }
 .inv-group-hdr { font-size: 11px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.5px; padding: 0 4px 6px; }
 .inv-item { background: var(--card); border-radius: 14px; margin-bottom: 6px; overflow: hidden; box-shadow: 0 1px 6px var(--sh-s); border-left: 3px solid transparent; transition: border-color 0.2s; }
 .inv-item.status-low { border-left-color: var(--warn); }
@@ -773,6 +774,30 @@ body {
 .inv-filter-clear:hover { background: var(--card-2); color: var(--accent); border-color: var(--accent); }
 .inv-filter-meta { font-size: 11px; color: var(--ink-3); padding: 0 4px 10px; }
 .inv-filter-meta strong { color: var(--accent); }
+
+/* ── BUSCADOR DE STOCK Y CATEGORÍAS PLEGABLES ──────────────────────────────
+   16px en el cuadro: con menos, Safari en iPhone hace zoom al enfocarlo. */
+.inv-search-wrap { position: relative; margin-bottom: 8px; }
+.inv-search { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 16px;
+  padding: 11px 40px 11px 13px; border: 1.5px solid var(--accent-line); border-radius: 12px;
+  background: var(--card); color: var(--ink); -webkit-appearance: none; appearance: none; }
+.inv-search:focus { outline: none; border-color: var(--accent); }
+.inv-search::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.inv-search-clear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border: none; background: none; font-family: inherit;
+  font-size: 14px; color: var(--ink-3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.inv-group-n { font-weight: 600; opacity: 0.75; margin-left: 4px; }
+.inv-group-n::before { content: '· '; }
+.inv-group-toggle { display: flex; align-items: center; justify-content: space-between;
+  width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 14px; margin: 0;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--card);
+  font-family: inherit; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+.inv-group-arrow { font-size: 16px; transition: transform 0.15s; }
+.inv-group.open .inv-group-arrow { transform: rotate(180deg); }
+.inv-group.open .inv-group-toggle { margin-bottom: 8px; }
+.inv-group-body { display: none; }
+.inv-group.open .inv-group-body { display: block; }
 .inv-empty { background: var(--card); border-radius: 14px; padding: 24px 16px; text-align: center;
   font-size: 12.5px; color: var(--ink-3); box-shadow: 0 1px 6px var(--sh-s); line-height: 2.2; }
 
