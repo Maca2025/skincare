@@ -143,20 +143,18 @@ const PRODUCT_DOSE = {
   '914a738d-a1f7-4657-9f84-53be8ad64b66': { barrera: 55 },  // Centella Ampoule (viaje)
   'd93e2cfd-b65c-4be1-86af-36fd64108486': { textura: 10 },  // Centella Ampoule Foam (viaje)
   '837c26e3-6b7c-438a-9664-e63d01d4a9e7': { textura: 10 },  // Centella Light Cleansing Oil (viaje)
-  'bc6ce9fd-5335-456e-a111-367c21603699': { barrera: 60 },  // Centella Soothing Cream (viaje)
+  'bc6ce9fd-5335-456e-a111-367c21603699': { barrera: 60 },  // Centella Soothing Cream
   'acbcd16d-c0b0-4fc8-8130-7b61e076f801': { barrera: 35 },  // Centella Toning Toner (viaje)
   '3b90cc0e-7170-4f62-9e99-c582510d6361': { barrera: 55 },  // Ceramide Eye Cream Stick
   '22b2bb98-8431-4d40-8ffe-08f02f3db40b': { barrera: 65, aclarado: 15 },  // Cerave Eye Repair Cream
   '44b6586f-754c-49a0-b6f6-867d77bd2e44': { queratolitico: 45 },  // Crema con Lanolina
   'ce3327a3-a5d5-4737-8a2c-00f630a5a723': { firmeza: 50, barrera: 25 },  // epii HPT6 Ultra Drop 10%
   'c1c5984b-79ce-4b94-9596-9b877ce2d2de': { proteccion: null },  // Fusion Water Magic Repair Color SPF 50
-  '9acbf2d9-0ce6-47e3-ada4-234a62449c9d': { aclarado: 65, firmeza: 45, textura: 15 },  // Isdinceutics Flavo-C Intense
+  '9acbf2d9-0ce6-47e3-ada4-234a62449c9d': { aclarado: 40, firmeza: 45, textura: 15 },  // Isdinceutics Flavo-C Intense
   '08a6aa3b-46b0-482b-b5a9-d31171a2954c': { textura: 55, firmeza: 50, aclarado: 35, barrera: 25 },  // Isdinceutics Retinal Eyes
   'ce90f3f8-20be-4530-9ea7-acd695ab4501': { aclarado: 50, barrera: 45, textura: 20 },  // JUMISO Niacinamide 20 Serum
-  // Alta del 18-dic-2026 (5 de 7). INCI de SkinSort (tercero). El COSRX Vitamin
-  // C 23 [a2d4b8ee] y el numbuzin No.5 [a5a951dc] están en la base SIN fila aquí,
-  // a propósito: potencia pendiente (recalibración de vitamina C "los tres o
-  // ninguno"; TXA 10% arriba del rango 3-5%). Stock los marca sin calibrar.
+  // Alta del 18-dic-2026 (5 de 7). INCI de SkinSort (tercero). Los dos que
+  // faltaban (COSRX Vitamin C 23 y numbuzin No.5) se calibraron el 28-dic, abajo.
   // haruharu en 45, debajo del JUMISO (50): niacinamida 4% sí tiene datos en
   // hiperpigmentación facial, pero no hay ensayo de TXA tópico en léntigos (su
   // evidencia es de melasma). Aclarado/firmeza 15 = niacinamida a % no
@@ -250,7 +248,7 @@ const PRODUCT_DOSE = {
   '8d0912a7-441d-4e03-a344-e16076334dbe': { textura: 85 },  // Skin Perfecting 2% BHA
   '21a728f9-3cfa-43eb-a3fe-8a57d417240f': { barrera: 85 },  // Sleeping Pack Ceramidas + Cica
   '0dfd4acf-5300-4822-aa77-f048fa588cd8': { barrera: 30, textura: 15 },  // Spray Ácido Hipocloroso
-  'b06008de-44b8-4d11-b6a8-0de0dc543bed': { aclarado: 85, firmeza: 60, textura: 20 },  // Suero Vitamina C 20%
+  'b06008de-44b8-4d11-b6a8-0de0dc543bed': { aclarado: 50, firmeza: 60, textura: 20 },  // Suero Vitamina C 20%
   'c444b554-0e34-4da9-b28e-c3fb085ad9a6': { proteccion: null },  // Sunforgettable Total Protection Face Shield FLEX SPF 50
   '9c30b24f-9e2b-422c-8518-0536579cf894': { aclarado: 55, barrera: 40, textura: 35 },  // The Ordinary Saccharomyces Ferment 30% Milky Toner
   'f95c263b-102e-46c9-bc24-485bf192cdc9': { barrera: 40, firmeza: 35, aclarado: 30 },  // Tocobo Collagen Eye Gel Cream
@@ -258,6 +256,56 @@ const PRODUCT_DOSE = {
   'd6f17e28-ccb7-4267-a588-5812bdfa2fde': { barrera: 85, aclarado: 20 },  // Toleriane Double Repair Face Moisturizer
   '110a2828-a348-41f3-93b6-bc2b7612d731': { textura: 70, aclarado: 30, barrera: 10 },  // Toner AHA BHA PHA + Niacinamide 2%
   'b71bc26f-a501-49eb-8461-c7485192ee48': { barrera: 35, firmeza: 20, aclarado: 20 },  // Ultramo Bruma Hidratante Niacinamida
+  // Alta del 28-dic-2026 (40). INCI casi siempre de terceros y sin porcentajes:
+  // potencias estimadas por posición en la lista y por comparación con lo que
+  // ya estaba aquí. El clobetasol va en {} A PROPÓSITO: se registra, pero no es
+  // cuidado capilar y no debe sumar a la barra. No "completarlo".
+  'ce9ac5c9-874a-4bb8-b588-bd33bf9a8d8f': { barrera: 60, aclarado: 20 },  // Dr. Althea 345 Relief Serum
+  '49e00872-d160-490e-8ee0-a968a2bdb6fd': { barrera: 65, aclarado: 20, firmeza: 15 },  // SKIN1004 Probio-Cica Intensive Ampoule
+  '9c38b2ee-d3c0-43a3-9b92-e22a7f8ef18c': { barrera: 50 },  // SKIN1004 Poremizing Fresh Ampoule
+  '3d9373f3-0ce6-4249-ae04-f6c338bd30ac': { aclarado: 70 },  // Eucerin Anti-Pigment Ultra-Light Serum
+  'e183de74-6cc8-450f-a73c-5c0b37d8511f': { barrera: 60, aclarado: 25, firmeza: 15 },  // Torriden Dive In Pro Glow Serum
+  '52a64903-028d-48c2-b8a5-8b095af02989': { barrera: 60 },  // Torriden Dive In Serum
+  '680b3758-bc55-44fd-8eb0-09d407e2aeec': { textura: 65, firmeza: 60, aclarado: 45 },  // Isdinceutics Retinal Intense
+  'fdedffba-811a-47ed-90c5-c80b7849f4e8': { textura: 50, aclarado: 20, barrera: 20 },  // Laneige Water Bank Aqua Facial
+  'f8beda45-a044-4f89-b643-975739f99fec': { barrera: 70 },  // The Ordinary Rice Lipids + Ectoin Microemulsion
+  '16a03b16-eb0e-4c93-b67c-03cef639db90': { barrera: 35 },  // Pyunkang Yul Mist Toner
+  '4f98d8e3-b2dd-476a-a320-c64e4b3f78d8': { barrera: 45 },  // Pyunkang Yul Essence Toner
+  '1d12f8b1-0411-42e1-83d9-550238d6498b': { barrera: 55 },  // Torriden Dive In Toner
+  '1e4cdde2-1c53-496a-900d-f9fc23e4ecc3': { barrera: 30 },  // Clinique Moisture Surge Face Spray
+  '4d3f1cda-a208-451a-92ff-4a88fa1a48c4': { barrera: 45 },  // Torriden Dive In Glow Mist
+  '15d75bd9-0006-472f-91be-7c092adb0a62': { barrera: 45 },  // Dr. Althea Aqua Marine Jelly Mist
+  '8e031011-f754-417a-aa6a-a9c2e1dc2102': { barrera: 40, textura: 15 },  // Round Lab 1025 Dokdo Toner
+  '6fae1f5d-0009-4104-ae47-bb65736cf64b': { barrera: 50 },  // Round Lab Birch Juice Moisturizing Toner
+  '56d4cf5e-1346-4952-a050-c1af265e5761': { barrera: 80, aclarado: 20, firmeza: 15 },  // SKIN1004 Probio-Cica Enrich Cream
+  'ad25b738-9d27-4756-b82b-13bf609350b7': { barrera: 60, firmeza: 50 },  // epii Forte HPT6 Ultra Cream
+  '4a903198-5e05-40d6-ab1a-e5ee53dfa62e': { barrera: 70, aclarado: 20 },  // Dr. Althea 345 Relief Cream
+  '4f1d7843-a087-49f2-91df-7a0ecef0e32f': { barrera: 70, aclarado: 15, firmeza: 15 },  // epii Double Up Cream Ectoin & Panthenol
+  'e1f61774-c067-4042-8efe-cc0a794708e8': { barrera: 60, aclarado: 25, firmeza: 20 },  // epii Double Up Cream NAD+ NMN & TXA
+  '667b65d6-1c58-4a4e-b9de-fba5d205063f': { barrera: 60, aclarado: 25, textura: 20, firmeza: 15 },  // numbuzin No.3 Bifida Bakuchiol Zero Pore Milky Moisturizer
+  'a82cf4a0-489e-4fb9-87a7-93b48df833f9': { barrera: 55 },  // Round Lab Birch Juice Moisturizing Soothing Gel
+  '8e440e0d-6780-4406-84b7-9f28260f0531': { barrera: 60 },  // Isntree Hyaluronic Acid Aqua Gel Cream
+  '4a8cd77e-1eea-47c9-855c-703dda1a0017': { barrera: 85 },  // Aestura Atobarrier 365 Cream
+  'ed5afe9a-36c1-4133-b52a-71dea9187f5a': { barrera: 65 },  // Torriden Dive In Soothing Cream
+  '8d4a9dcb-bb91-43bf-afa8-83d31165476c': { barrera: 65 },  // Abib Rice Probiotics Overnight Mask Barrier Jelly
+  'a580271a-3114-42a3-9520-b3a4597cce2d': { barrera: 45, aclarado: 15, textura: 15 },  // SKIN1004 Poremizing Glow Wrapping Mask
+  '33423b0b-63e7-411d-998c-b4d28b0359bf': { textura: 40, firmeza: 40, barrera: 25, aclarado: 15 },  // Dr. Althea Retinol Flat Iron Eye Roller
+  '6a11b2fd-33dd-46fd-ae90-1ff66ab956cf': { barrera: 55, aclarado: 20, firmeza: 20 },  // Pyunkang Yul Black Tea Time Reverse Eye Cream
+  '0bf4bf14-ac12-4bb8-bfff-45d904522a99': { barrera: 50, aclarado: 25, firmeza: 20 },  // Torriden Dive In Hydra-Glow Eye Patch
+  '1c50d975-6d95-4c99-94b2-db9b84317a3b': { textura: 75, aclarado: 35 },  // Unleashia Two Step Zero Pore Overnight Bubble Mask
+  '3ca21739-4ec3-4a9b-9d19-37aa165d3400': { textura: 10 },  // Torriden Dive In Cleansing Foam
+  '2bd090fe-45db-423d-b886-1d47dc7207ae': { textura: 15 },  // haruharu wonder Black Rice Gentle Cleansing Gel
+  '9056b243-536d-4a52-a1a4-04c190e529da': { capilar: 95 },  // Dersinet Minoxidil 5%
+  '2077d7ef-a3ec-4e63-b8c7-37b35bc96ec6': { capilar: 75 },  // Ducray Kelual DS Intensive Champú
+  '61a192cf-f451-49cc-853d-c75300d9dda1': { capilar: 60 },  // Ducray Kelual DS Intensive Spray Calmante
+  '41be38db-a822-4603-ad61-7be36603c011': { capilar: 65 },  // ISDIN Lambdapil Melatonin Concentrate Spray
+  '954bfc14-cef6-42cd-96dc-24e542857a93': {},  // Clobexpro Clobetasol 0.05%
+  // Calibrados el 28-dic-2026 junto con la vitamina C (Brenner 85→50, Flavo-C
+  // 65→40): en léntigos, la revisión de 2023 no confirmó aclaramiento visible,
+  // y no podían quedar por encima de la tretinoína 0.025% (70). numbuzin igual
+  // que haruharu: no hay ensayo de TXA tópico en léntigos.
+  'a2d4b8ee-c39a-42a8-ba5f-6f6187e1361e': { aclarado: 50, firmeza: 60, textura: 20 },  // COSRX Advanced The Vitamin C 23 Serum
+  'a5a951dc-eb12-4df7-89bf-f87807aeba1d': { aclarado: 45, barrera: 20 },  // numbuzin No.5 Glutathione TXA Ampoule
 };
 
 // ── ZONAS POR DEFECTO ───────────────────────────────────────────────────────
@@ -293,7 +341,7 @@ const PRODUCT_ZONAS = {
   '914a738d-a1f7-4657-9f84-53be8ad64b66': ['cara'],  // Centella Ampoule (viaje)
   'd93e2cfd-b65c-4be1-86af-36fd64108486': ['cara'],  // Centella Ampoule Foam (viaje)
   '837c26e3-6b7c-438a-9664-e63d01d4a9e7': ['cara'],  // Centella Light Cleansing Oil (viaje)
-  'bc6ce9fd-5335-456e-a111-367c21603699': ['cara'],  // Centella Soothing Cream (viaje)
+  'bc6ce9fd-5335-456e-a111-367c21603699': ['cara'],  // Centella Soothing Cream
   'acbcd16d-c0b0-4fc8-8130-7b61e076f801': ['cara'],  // Centella Toning Toner (viaje)
   '3b90cc0e-7170-4f62-9e99-c582510d6361': ['cara'],  // Ceramide Eye Cream Stick
   '22b2bb98-8431-4d40-8ffe-08f02f3db40b': ['cara'],  // Cerave Eye Repair Cream
@@ -395,6 +443,49 @@ const PRODUCT_ZONAS = {
   'd6f17e28-ccb7-4267-a588-5812bdfa2fde': ['cara'],  // Toleriane Double Repair Face Moisturizer
   '110a2828-a348-41f3-93b6-bc2b7612d731': ['cara', 'cuello'],  // Toner AHA BHA PHA + Niacinamide 2%
   'b71bc26f-a501-49eb-8461-c7485192ee48': ['cara'],  // Ultramo Bruma Hidratante Niacinamida
+  // Alta del 28-dic-2026 (40) y los dos calibrados ese día.
+  'ce9ac5c9-874a-4bb8-b588-bd33bf9a8d8f': ['cara', 'cuello'],  // Dr. Althea 345 Relief Serum
+  '49e00872-d160-490e-8ee0-a968a2bdb6fd': ['cara', 'cuello'],  // SKIN1004 Probio-Cica Intensive Ampoule
+  '9c38b2ee-d3c0-43a3-9b92-e22a7f8ef18c': ['cara', 'cuello'],  // SKIN1004 Poremizing Fresh Ampoule
+  '3d9373f3-0ce6-4249-ae04-f6c338bd30ac': ['cara', 'cuello'],  // Eucerin Anti-Pigment Ultra-Light Serum
+  'e183de74-6cc8-450f-a73c-5c0b37d8511f': ['cara', 'cuello'],  // Torriden Dive In Pro Glow Serum
+  '52a64903-028d-48c2-b8a5-8b095af02989': ['cara', 'cuello'],  // Torriden Dive In Serum
+  '680b3758-bc55-44fd-8eb0-09d407e2aeec': ['cara', 'cuello'],  // Isdinceutics Retinal Intense
+  'fdedffba-811a-47ed-90c5-c80b7849f4e8': ['cara', 'cuello'],  // Laneige Water Bank Aqua Facial
+  'f8beda45-a044-4f89-b643-975739f99fec': ['cara', 'cuello'],  // The Ordinary Rice Lipids + Ectoin Microemulsion
+  '16a03b16-eb0e-4c93-b67c-03cef639db90': ['cara', 'cuello'],  // Pyunkang Yul Mist Toner
+  '4f98d8e3-b2dd-476a-a320-c64e4b3f78d8': ['cara', 'cuello'],  // Pyunkang Yul Essence Toner
+  '1d12f8b1-0411-42e1-83d9-550238d6498b': ['cara', 'cuello'],  // Torriden Dive In Toner
+  '1e4cdde2-1c53-496a-900d-f9fc23e4ecc3': ['cara', 'cuello'],  // Clinique Moisture Surge Face Spray
+  '4d3f1cda-a208-451a-92ff-4a88fa1a48c4': ['cara', 'cuello'],  // Torriden Dive In Glow Mist
+  '15d75bd9-0006-472f-91be-7c092adb0a62': ['cara', 'cuello'],  // Dr. Althea Aqua Marine Jelly Mist
+  '8e031011-f754-417a-aa6a-a9c2e1dc2102': ['cara', 'cuello'],  // Round Lab 1025 Dokdo Toner
+  '6fae1f5d-0009-4104-ae47-bb65736cf64b': ['cara', 'cuello'],  // Round Lab Birch Juice Moisturizing Toner
+  '56d4cf5e-1346-4952-a050-c1af265e5761': ['cara', 'cuello'],  // SKIN1004 Probio-Cica Enrich Cream
+  'ad25b738-9d27-4756-b82b-13bf609350b7': ['cara', 'cuello'],  // epii Forte HPT6 Ultra Cream
+  '4a903198-5e05-40d6-ab1a-e5ee53dfa62e': ['cara', 'cuello'],  // Dr. Althea 345 Relief Cream
+  '4f1d7843-a087-49f2-91df-7a0ecef0e32f': ['cara', 'cuello'],  // epii Double Up Cream Ectoin & Panthenol
+  'e1f61774-c067-4042-8efe-cc0a794708e8': ['cara', 'cuello'],  // epii Double Up Cream NAD+ NMN & TXA
+  '667b65d6-1c58-4a4e-b9de-fba5d205063f': ['cara', 'cuello'],  // numbuzin No.3 Bifida Bakuchiol Zero Pore Milky Moisturizer
+  'a82cf4a0-489e-4fb9-87a7-93b48df833f9': ['cara', 'cuello'],  // Round Lab Birch Juice Moisturizing Soothing Gel
+  '8e440e0d-6780-4406-84b7-9f28260f0531': ['cara', 'cuello'],  // Isntree Hyaluronic Acid Aqua Gel Cream
+  '4a8cd77e-1eea-47c9-855c-703dda1a0017': ['cara', 'cuello'],  // Aestura Atobarrier 365 Cream
+  'ed5afe9a-36c1-4133-b52a-71dea9187f5a': ['cara', 'cuello'],  // Torriden Dive In Soothing Cream
+  '8d4a9dcb-bb91-43bf-afa8-83d31165476c': ['cara', 'cuello'],  // Abib Rice Probiotics Overnight Mask Barrier Jelly
+  'a580271a-3114-42a3-9520-b3a4597cce2d': ['cara', 'cuello'],  // SKIN1004 Poremizing Glow Wrapping Mask
+  '33423b0b-63e7-411d-998c-b4d28b0359bf': ['cara'],  // Dr. Althea Retinol Flat Iron Eye Roller
+  '6a11b2fd-33dd-46fd-ae90-1ff66ab956cf': ['cara'],  // Pyunkang Yul Black Tea Time Reverse Eye Cream
+  '0bf4bf14-ac12-4bb8-bfff-45d904522a99': ['cara'],  // Torriden Dive In Hydra-Glow Eye Patch
+  '1c50d975-6d95-4c99-94b2-db9b84317a3b': ['cara', 'cuello'],  // Unleashia Two Step Zero Pore Overnight Bubble Mask
+  '3ca21739-4ec3-4a9b-9d19-37aa165d3400': ['cara', 'cuello'],  // Torriden Dive In Cleansing Foam
+  '2bd090fe-45db-423d-b886-1d47dc7207ae': ['cara', 'cuello'],  // haruharu wonder Black Rice Gentle Cleansing Gel
+  '9056b243-536d-4a52-a1a4-04c190e529da': ['cabello'],  // Dersinet Minoxidil 5%
+  '2077d7ef-a3ec-4e63-b8c7-37b35bc96ec6': ['cabello'],  // Ducray Kelual DS Intensive Champú
+  '61a192cf-f451-49cc-853d-c75300d9dda1': ['cabello'],  // Ducray Kelual DS Intensive Spray Calmante
+  '41be38db-a822-4603-ad61-7be36603c011': ['cabello'],  // ISDIN Lambdapil Melatonin Concentrate Spray
+  '954bfc14-cef6-42cd-96dc-24e542857a93': ['cabello'],  // Clobexpro Clobetasol 0.05%
+  'a2d4b8ee-c39a-42a8-ba5f-6f6187e1361e': ['cara', 'cuello'],  // COSRX Advanced The Vitamin C 23 Serum
+  'a5a951dc-eb12-4df7-89bf-f87807aeba1d': ['cara', 'cuello'],  // numbuzin No.5 Glutathione TXA Ampoule
 };
 
 const IRRITANTES = new Set([
@@ -415,6 +506,12 @@ const IRRITANTES = new Set([
   '50e32222-59b0-4b20-ad26-23b552f91239',  // Salicylic Acid 2% Spray
   '999186d7-a30e-42c4-914f-b0b76f619b58',  // GlycoIsdin Serum
   '3ba97655-b68a-4084-8bec-fd0c4aac09de',  // Glycolic Bright Gel Cleanser
+  // Alta del 28-dic-2026. Fuera a propósito: 1025 Dokdo Toner (proteasa en
+  // baja cantidad) y Black Rice Gentle Cleansing Gel (ácidos bajos, se enjuaga).
+  '680b3758-bc55-44fd-8eb0-09d407e2aeec',  // Isdinceutics Retinal Intense — retinal, noche
+  'fdedffba-811a-47ed-90c5-c80b7849f4e8',  // Laneige Water Bank Aqua Facial — AHA + BHA + PHA sin enjuague
+  '33423b0b-63e7-411d-998c-b4d28b0359bf',  // Dr. Althea Retinol Flat Iron Eye Roller — retinol 0.1%, contorno de ojos
+  '1c50d975-6d95-4c99-94b2-db9b84317a3b',  // Unleashia Two Step Zero Pore Overnight Bubble Mask — cuatro ácidos, toda la noche
   // Las tres filas de retinol corporal de Advanced Clinicals se fusionaron en
   // bc090811 el 2026-07-25: eran el mismo bote dado de alta tres veces.
   'bc090811-c158-4bd2-b97a-6f83f0de7a24',  // Retinol Body Cream (Vit E, Té Verde, Aloe)
@@ -485,6 +582,12 @@ const ZONAS_APTAS_OVERRIDE = {
   'd944830f-82e8-434e-8409-dd7a89997fd9': ['cuello'],  // Crema Reafirmante Cuello — WEUD
   // Champú: ni es cuerpo ni es cara.
   '3cef35a0-bc27-440f-9d97-a19709ee2bb9': ['cabello'],  // Lambdapil Shampoo Anticaída
+  // Cuero cabelludo, alta del 28-dic-2026.
+  '9056b243-536d-4a52-a1a4-04c190e529da': ['cabello'],  // Dersinet Minoxidil 5%
+  '2077d7ef-a3ec-4e63-b8c7-37b35bc96ec6': ['cabello'],  // Ducray Kelual DS Intensive Champú
+  '61a192cf-f451-49cc-853d-c75300d9dda1': ['cabello'],  // Ducray Kelual DS Intensive Spray Calmante
+  '41be38db-a822-4603-ad61-7be36603c011': ['cabello'],  // ISDIN Lambdapil Melatonin Concentrate Spray
+  '954bfc14-cef6-42cd-96dc-24e542857a93': ['cabello'],  // Clobexpro Clobetasol 0.05%
   // Jabón de manos catalogado como Limpieza facial — el caso que originó todo
   // esto. Es un limpiador (tipo) DE MANOS (zona): con el modelo nuevo ya no hay
   // que elegir entre las dos cosas.
