@@ -83,7 +83,8 @@
 // v43 — buscador y categorías plegables en Stock (28-dic-2026).
 // v44 — Today abre sola la rutina que toca y "Registrar para" dice "Ahora"
 // cuando está vacío (28-dic-2026).
-const CACHE = 'skincare-shell-v44';
+// v45 — textos de la app en español (28-dic-2026).
+const CACHE = 'skincare-shell-v45';
 const SHELL = [
   './',
   './index.html',

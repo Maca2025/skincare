@@ -11,16 +11,16 @@
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ── DATE STATE ───────────────────────────────────────────────────────────────
-const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const DAYS_S = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS   = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const DAYS_S = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 // let (no const): si la pestaña queda abierta de un día para otro, se
 // recalculan al volver a la app (ver refreshDateIfChanged).
 let TODAY = new Date();
 let TODAY_STR = toDateStr(TODAY);
 function renderHeaderDate() {
   document.getElementById('hdr-date').textContent =
-    `${DAYS[TODAY.getDay()]}, ${MONTHS[TODAY.getMonth()]} ${TODAY.getDate()}, ${TODAY.getFullYear()}`;
+    `${DAYS[TODAY.getDay()]} ${TODAY.getDate()} de ${MONTHS[TODAY.getMonth()]} de ${TODAY.getFullYear()}`;
 }
 async function refreshDateIfChanged() {
   if (!appStarted) return;
@@ -31,7 +31,7 @@ async function refreshDateIfChanged() {
   await loadTodayRoutines(TODAY_STR);
   loadTodayApplications();
   loadTodayNote();
-  showToast('📅 Nuevo día — Today actualizado', '');
+  showToast('📅 Nuevo día — Hoy actualizado', '');
 }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
@@ -269,7 +269,7 @@ function updateProgress(bodyId) {
     if (count === 0) {
       prog.textContent = ''; prog.className = 'sec-progress';
     } else if (count === total) {
-      prog.textContent = '✓ All done!'; prog.className = 'sec-progress visible all-done';
+      prog.textContent = '✓ ¡Completa!'; prog.className = 'sec-progress visible all-done';
     } else {
       prog.textContent = `${count}/${total}`; prog.className = 'sec-progress visible';
     }
@@ -686,7 +686,7 @@ async function loadTodayNote(dateStr) {
   // tarjeta sigue diciendo "for today" mientras registras para otro día y no hay
   // forma de notar que la nota se está guardando en otra fecha.
   const lbl = document.querySelector('.notes-label');
-  if (lbl) lbl.textContent = (ds === TODAY_STR) ? '📝 Notes for today' : `📝 Nota del ${fmtDate(ds)}`;
+  if (lbl) lbl.textContent = (ds === TODAY_STR) ? '📝 Notas de hoy' : `📝 Nota del ${fmtDate(ds)}`;
   renderSkinStateRow();
   renderSunExposureRow();
   updateTodaySummary();
@@ -1096,7 +1096,7 @@ async function reclassifyPhoto(newType) {
 let historyLoaded = false;
 async function loadHistory() {
   const el = document.getElementById('history-content');
-  el.innerHTML = '<div class="loading-state"><span class="spinner">⟳</span><br><br>Loading...</div>';
+  el.innerHTML = '<div class="loading-state"><span class="spinner">⟳</span><br><br>Cargando...</div>';
   const since90 = new Date(TODAY); since90.setDate(since90.getDate() - 90);
   const [appsRes, stepsRes, routinesRes, allStepsRes, notesRes, hitosRes] = await Promise.all([
     // `zones` es indispensable: sin ella el motor de dosis nunca ve la zona
@@ -2309,7 +2309,7 @@ ${(notes || []).filter(n => n.notes || n.skin_state || n.sun_exposure).map(n => 
   w.document.close();
 }
 function buildHistorialByDay(appsData) {
-  if (!appsData.length) return '<div class="empty-state">Aún no hay aplicaciones registradas.<br>Ve a ☀️ Today para empezar.</div>';
+  if (!appsData.length) return '<div class="empty-state">Aún no hay aplicaciones registradas.<br>Ve a ☀️ Hoy para empezar.</div>';
   const byDate = {};
   appsData.forEach(r => {
     const ds = localDateOfISO(r.applied_at);
@@ -2342,7 +2342,7 @@ function buildHistorialByDay(appsData) {
 }
 function fmtDate(ds) {
   const d = new Date(ds + 'T12:00:00');
-  return `${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`;
+  return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`;
 }
 // Detalle del heatmap al tocar un cuadro (los tooltips title no existen en móvil).
 let _heatDayInfo = {};
@@ -3987,7 +3987,7 @@ function openMultiPickerByCat(stepId, cat) {
     if (t) t.textContent = cat;
   }
   const body = document.getElementById(cfg.body);
-  if (!body) { showToast('❌ Picker no disponible', 'error'); return; }
+  if (!body) { showToast('❌ Selector no disponible', 'error'); return; }
   // Candado 1: los otros pickers se vacían para que no queden ids repetidos.
   multiPickBodyId = cfg.body;
   pickerBodyIds().forEach(id => {
@@ -5593,7 +5593,7 @@ function dbStepHTML(s, index, todayHydration, sectionKey) {
     <div class="sc-top"><span class="sc-name">${esc(dEmoji)} ${esc(dName)}</span>${starsCompactHTML(_prod && _prod.my_rating)}</div>
     <div class="sc-brand">${esc(dBrand)}</div>
     <div class="sc-detail" id="${id}">
-      <div class="det-title">How to apply</div>${fmtRich(s.how_to_apply||'')}${why}${warn}
+      <div class="det-title">Cómo aplicarlo</div>${fmtRich(s.how_to_apply||'')}${why}${warn}
     </div>
     ${zonasRow}
   </div>
@@ -5760,7 +5760,7 @@ async function loadTodayRoutines(dateStr) {
   if (amR) {
     const steps = stepsByRoutine[amR.id] || [];
     document.getElementById('am-sec-sub').innerHTML =
-      `Face &amp; Neck <span class="sec-progress" id="prog-am-body"></span>${amBadge(amR)}`;
+      `Cara y cuello <span class="sec-progress" id="prog-am-body"></span>${amBadge(amR)}`;
     renderDbSteps('am-body', steps, null, hydration, 'am');
   }
   updateSwitchBtnVisibility('am');
@@ -5775,7 +5775,7 @@ async function loadTodayRoutines(dateStr) {
     const nightInfo = nightType ? PM_NIGHT_INFO[nightType] : null;
     const pmBadge = ov.pm ? ` <span class="sec-override-badge" onclick="event.stopPropagation();clearRoutineOverride('pm')">🔄 ${esc(pmR.emoji||'')} ${esc(pmR.name)} · toca para volver</span>` : '';
     document.getElementById('pm-sec-sub').innerHTML =
-      `Face &amp; Neck ${nightInfo ? nightCapsule(nightInfo) : ''} <span class="sec-progress" id="prog-pm-body"></span>${pmBadge}`;
+      `Cara y cuello ${nightInfo ? nightCapsule(nightInfo) : ''} <span class="sec-progress" id="prog-pm-body"></span>${pmBadge}`;
     renderDbSteps('pm-body', steps, nightType, hydration, 'pm');
   }
   updateSwitchBtnVisibility('pm');
@@ -5797,7 +5797,7 @@ async function loadTodayRoutines(dateStr) {
   const feetSub = document.getElementById('feet-sec-sub');
   if (feetSub) {
     const feetBadge = (ov.feet && feetList[0]) ? ` <span class="sec-override-badge" onclick="event.stopPropagation();clearRoutineOverride('feet')">🔄 ${esc(feetList[0].emoji||'')} ${esc(feetList[0].name)} · toca para volver</span>` : '';
-    feetSub.innerHTML = `Nightly · ~15 min <span class="sec-progress" id="prog-feet-body"></span>${feetBadge}`;
+    feetSub.innerHTML = `Cada noche · ~15 min <span class="sec-progress" id="prog-feet-body"></span>${feetBadge}`;
   }
   if (feetList.length) {
     const steps = feetList.flatMap(r => stepsByRoutine[r.id] || []);
