@@ -18,7 +18,7 @@
     <div class="login-title">✦ Skincare Tracker ✦</div>
     <div class="login-error" id="login-error"></div>
     <div class="login-field">
-      <input class="prod-input" id="login-email" type="email" placeholder="Email" autocomplete="username">
+      <input class="prod-input" id="login-email" type="email" placeholder="Correo" autocomplete="username">
     </div>
     <div class="login-field">
       <input class="prod-input" id="login-password" type="password" placeholder="Contraseña" autocomplete="current-password">
@@ -42,8 +42,8 @@
        acabó" y das de alta producto nuevo, que es captura; Rutinas va abajo
        porque se configura una vez y luego se consulta. -->
   <div class="tabs tabs-hacer">
-    <button class="tab-btn active" onclick="showTab('today',this)">☀️ Today</button>
-    <button class="tab-btn" onclick="showTab('photos',this)">📸 Photos</button>
+    <button class="tab-btn active" onclick="showTab('today',this)">☀️ Hoy</button>
+    <button class="tab-btn" onclick="showTab('photos',this)">📸 Fotos</button>
     <button class="tab-btn" onclick="showTab('stock',this)">🧴 Stock</button>
   </div>
   <div class="tabs tabs-ver">
@@ -75,53 +75,53 @@
     <div class="section" id="sec-am">
       <div class="sec-hdr am-hdr" onclick="toggleSec('sec-am')">
         <span class="sec-icon">☀️</span>
-        <div class="sec-title">Morning Routine
-          <div class="sec-sub" id="am-sec-sub">Face &amp; Neck <span class="sec-progress" id="prog-am-body"></span></div>
+        <div class="sec-title">Rutina de mañana
+          <div class="sec-sub" id="am-sec-sub">Cara y cuello <span class="sec-progress" id="prog-am-body"></span></div>
         </div>
         <button class="sec-switch-btn" id="am-switch-btn" style="display:none" onclick="event.stopPropagation();openRoutineSwitch('am')" title="Cambiar rutina de hoy">🔄</button>
         <span class="sec-arrow">⌄</span>
       </div>
       <div class="sec-body" id="am-body">
-        <div class="tap-hint">Tap ● to check off · Tap step for how-to</div>
+        <div class="tap-hint">Toca ● para marcar · Toca el paso para ver cómo</div>
       </div>
     </div>
     <div class="section" id="sec-pm">
       <div class="sec-hdr pm-hdr" onclick="toggleSec('sec-pm')">
         <span class="sec-icon">🌙</span>
-        <div class="sec-title">Evening Routine
-          <div class="sec-sub" id="pm-sec-sub">Face &amp; Neck <span class="sec-progress" id="prog-pm-body"></span></div>
+        <div class="sec-title">Rutina de noche
+          <div class="sec-sub" id="pm-sec-sub">Cara y cuello <span class="sec-progress" id="prog-pm-body"></span></div>
         </div>
         <button class="sec-switch-btn" id="pm-switch-btn" style="display:none" onclick="event.stopPropagation();openRoutineSwitch('pm')" title="Cambiar rutina de hoy">🔄</button>
         <span class="sec-arrow">⌄</span>
       </div>
       <div class="sec-body" id="pm-body">
-        <div class="tap-hint">Tap ● to check off · Tap step for how-to</div>
+        <div class="tap-hint">Toca ● para marcar · Toca el paso para ver cómo</div>
       </div>
     </div>
     <div class="section" id="sec-body-card">
       <div class="sec-hdr bod-hdr" onclick="toggleSec('sec-body-card')">
         <span class="sec-icon">🧴</span>
-        <div class="sec-title">Body
+        <div class="sec-title">Cuerpo
           <div class="sec-sub" id="body-sec-sub">Ducha <span class="sec-progress" id="prog-body-body"></span></div>
         </div>
         <button class="sec-switch-btn" id="body-switch-btn" style="display:none" onclick="event.stopPropagation();openRoutineSwitch('body')" title="Cambiar rutina de hoy">🔄</button>
         <span class="sec-arrow">⌄</span>
       </div>
       <div class="sec-body" id="body-body">
-        <div class="tap-hint">Tap ● to check off · Tap step for how-to</div>
+        <div class="tap-hint">Toca ● para marcar · Toca el paso para ver cómo</div>
       </div>
     </div>
     <div class="section" id="sec-feet">
       <div class="sec-hdr ft-hdr" onclick="toggleSec('sec-feet')">
         <span class="sec-icon">🦶</span>
-        <div class="sec-title">Feet
-          <div class="sec-sub" id="feet-sec-sub">Nightly · ~15 min <span class="sec-progress" id="prog-feet-body"></span></div>
+        <div class="sec-title">Pies
+          <div class="sec-sub" id="feet-sec-sub">Cada noche · ~15 min <span class="sec-progress" id="prog-feet-body"></span></div>
         </div>
         <button class="sec-switch-btn" id="feet-switch-btn" style="display:none" onclick="event.stopPropagation();openRoutineSwitch('feet')" title="Cambiar rutina de hoy">🔄</button>
         <span class="sec-arrow">⌄</span>
       </div>
       <div class="sec-body" id="feet-body">
-        <div class="tap-hint">Tap ● to check off · Tap step for how-to</div>
+        <div class="tap-hint">Toca ● para marcar · Toca el paso para ver cómo</div>
       </div>
     </div>
     <div class="reapp-card">
@@ -132,12 +132,12 @@
       <div id="reapp-history"></div>
     </div>
     <div class="notes-card">
-      <div class="notes-label">📝 Notes for today</div>
+      <div class="notes-label">📝 Notas de hoy</div>
       <div class="skin-state-label">¿Cómo está tu piel hoy?</div>
       <div class="skin-state-row" id="skin-state-row"></div>
       <div class="skin-state-label">☀️ Exposición solar de hoy</div>
       <div class="skin-state-row" id="sun-exposure-row"></div>
-      <textarea class="notes-ta" id="daily-notes" placeholder="How did your skin feel? Any reactions, observations..."></textarea>
+      <textarea class="notes-ta" id="daily-notes" placeholder="¿Cómo sentiste tu piel? Reacciones, observaciones..."></textarea>
     </div>
     <button class="save-btn" id="save-btn" onclick="saveNote()">💾 Guardar nota</button>
   </div>
@@ -172,7 +172,7 @@
       <button class="upload-btn" id="upload-btn" onclick="uploadPhoto()" disabled>Subir foto</button>
     </div>
     <div class="week-card">
-      <h3>This Week</h3>
+      <h3>Esta semana</h3>
       <div class="week-grid" id="week-grid">
         <div class="loading-state"><span class="spinner">⟳</span></div>
       </div>
@@ -186,7 +186,7 @@
   <!-- HISTORY / PROGRESO -->
   <div id="tab-history" class="tab-content">
     <div id="history-content">
-      <div class="loading-state"><span class="spinner">⟳</span><br><br>Loading your history...</div>
+      <div class="loading-state"><span class="spinner">⟳</span><br><br>Cargando tu historial...</div>
     </div>
     <!-- Línea de tiempo de tratamiento. Contenedor propio: loadHistory() tiene
          un orden de declaración delicado (regla 17) y no conviene tocarla. -->
@@ -195,7 +195,7 @@
   <!-- LOG / HISTORIAL DE APLICACIONES -->
   <div id="tab-log" class="tab-content">
     <div id="log-content">
-      <div class="loading-state"><span class="spinner">⟳</span><br><br>Loading your history...</div>
+      <div class="loading-state"><span class="spinner">⟳</span><br><br>Cargando tu historial...</div>
     </div>
   </div>
   <!-- STOCK -->
@@ -667,7 +667,7 @@
         <select class="prod-input prod-select" id="sf-product">
           <option value="">— Sin fijar · rotar cada día —</option>
         </select>
-        <div class="field-hint">Sin fijar = eliges el producto cada día en Today. Fija uno si quieres que ese paso siempre use el mismo.</div>
+        <div class="field-hint">Sin fijar = eliges el producto cada día en Hoy. Fija uno si quieres que ese paso siempre use el mismo.</div>
       </div>
       <div class="prod-field" id="sf-info-field" style="display:none">
         <label class="prod-label">Nombre del paso</label>
